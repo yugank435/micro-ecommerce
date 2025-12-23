@@ -37,45 +37,50 @@ useEffect(() => {
   return (
     <>
     <DashboardNavbar/>
-    <div className="min-h-screen bg-gray-100 p-6">
-      <div className="flex justify-between items-center mb-4">
-        <h2 className="text-xl font-semibold">Products</h2>
+    <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100 p-6">
+      <div className="max-w-7xl mx-auto">
+        <div className="flex justify-between items-center mb-8">
+          <div>
+            <h2 className="text-3xl font-bold text-gray-800">Products</h2>
+            <p className="text-gray-600 mt-2">Browse and add items to your cart</p>
+          </div>
 
-        <div className="flex gap-3">
-          {!isOrdering && (
+          <div className="flex gap-4">
+            {!isOrdering && (
+              <button
+                className="px-6 py-3 bg-linear-to-r from-green-500 to-emerald-600 text-white rounded-lg font-medium shadow-md hover:shadow-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:-translate-y-0.5"
+                onClick={startOrdering}
+              >
+                Create Order
+              </button>
+            )}
+
             <button
-              className="px-4 py-2 bg-green-600 text-white rounded"
-              onClick={startOrdering}
+              disabled={!hasItemsInCart}
+              onClick={() => navigate("/checkout")}
+              className={`px-6 py-3 rounded-lg font-medium shadow-md transition-all duration-300 transform hover:-translate-y-0.5
+                ${
+                  hasItemsInCart
+                    ? "bg-linear-to-r from-blue-500 to-blue-600 text-white hover:shadow-lg hover:from-blue-600 hover:to-blue-700"
+                    : "bg-gray-300 text-gray-500 cursor-not-allowed shadow-sm"
+                }`}
             >
-              Create Order
+              Checkout ({Object.keys(cartItems).length})
             </button>
-          )}
-
-          <button
-            disabled={!hasItemsInCart}
-            onClick={() => navigate("/checkout")}
-            className={`px-4 py-2 rounded text-white
-              ${
-                hasItemsInCart
-                  ? "bg-blue-600 hover:bg-blue-700"
-                  : "bg-gray-400 cursor-not-allowed"
-              }`}
-          >
-            Checkout
-          </button>
+          </div>
         </div>
-      </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-        {
-          products.map((product) => (
-          <ProductItem
-            key ={product.id}
-            product={product}
-          />
-        ))
-        }
-        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {
+            products.map((product) => (
+            <ProductItem
+              key ={product.id}
+              product={product}
+            />
+          ))
+          }
+          
+        </div>
       </div>
     </div>
     </>
@@ -83,5 +88,3 @@ useEffect(() => {
 };
 
 export default Products;
-
-

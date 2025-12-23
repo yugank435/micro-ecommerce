@@ -47,30 +47,45 @@ const Order = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gray-100">
+    <div className="min-h-screen bg-linear-to-br from-gray-50 to-gray-100">
       <DashboardNavbar />
 
       <div className="max-w-4xl mx-auto p-6">
-        <h2 className="text-xl font-semibold mb-4">My Orders</h2>
+        <div className="mb-8">
+          <h2 className="text-3xl font-bold text-gray-800 mb-2">My Orders</h2>
+          <p className="text-gray-600">View and manage your order history</p>
+        </div>
 
         {orders.length === 0 && !loading && (
-          <p className="text-gray-500">No orders found.</p>
+          <div className="bg-white rounded-xl shadow p-8 text-center">
+            <p className="text-gray-500 text-lg">No orders found.</p>
+            <p className="text-gray-400 mt-2">Start shopping to see your orders here!</p>
+          </div>
         )}
 
-        <div className="space-y-4">
+        <div className="space-y-6">
           {orders.map((order) => (
-            <OrderCard key={order._id} order={order} />
+            <OrderCard key={order._id} order={order} 
+            onCancelSuccess={(updatedOrder) => {
+              setOrders((prev) =>
+                prev.map((o) =>
+                o._id === updatedOrder._id ? updatedOrder : o
+              )
+            );
+          }}/>
           ))}
         </div>
 
         {hasMore && (
-          <button
-            onClick={fetchOrders}
-            disabled={loading}
-            className="mt-6 px-4 py-2 bg-blue-600 text-white rounded disabled:opacity-50"
-          >
-            {loading ? "Loading..." : "Load More"}
-          </button>
+          <div className="mt-8 text-center">
+            <button
+              onClick={fetchOrders}
+              disabled={loading}
+              className="px-8 py-3 bg-linear-to-r from-blue-500 to-blue-600 text-white rounded-lg font-medium shadow-md hover:shadow-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed transform hover:-translate-y-0.5"
+            >
+              {loading ? "Loading..." : "Load More Orders"}
+            </button>
+          </div>
         )}
       </div>
     </div>

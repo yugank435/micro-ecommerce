@@ -18,7 +18,7 @@ const LoginPage = () => {
       const popup = document.createElement("div");
       popup.textContent = message;
       popup.className =
-        "fixed top-6 left-1/2 -translate-x-1/2 bg-green-500 text-white text-lg font-medium px-5 py-2 rounded-xl shadow-lg opacity-0 transition-opacity duration-300 z-50";
+        "fixed top-6 left-1/2 -translate-x-1/2 bg-linear-to-r from-green-500 to-emerald-600 text-white text-lg font-medium px-6 py-3 rounded-xl shadow-lg opacity-0 transition-all duration-300 z-50 animate-bounce";
 
       document.body.appendChild(popup);
 
@@ -87,7 +87,6 @@ const LoginPage = () => {
 
       if (data.token) {
         localStorage.setItem("token", data.token);
-        await fetchUser();
         login(data.token, data.user || { email });
         resetUser();
         navigate("/dashboard");
@@ -99,68 +98,79 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-sm bg-white p-6 rounded-lg shadow"
-      >
-        <h2 className="text-xl font-semibold mb-4 text-center">
-          {isSignUp ? "Create Account" : "Sign In"}
-        </h2>
+    <div className="min-h-screen flex items-center justify-center bg-linear-to-br from-blue-50 to-indigo-100 p-4">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl p-8">
+        <div className="text-center mb-8">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">Micro eCommerce</h1>
+          <p className="text-gray-600">Welcome back! Please sign in to continue.</p>
+        </div>
 
-        {isSignUp && (
-          <div className="mb-3">
+        <form onSubmit={handleSubmit}>
+          {isSignUp && (
+            <div className="mb-4">
+              <label className="block text-gray-700 text-sm font-medium mb-2">
+                Username
+              </label>
+              <input
+                type="text"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => updateField("username", e.target.value)}
+                required
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+              />
+            </div>
+          )}
+
+          <div className="mb-4">
+            <label className="block text-gray-700 text-sm font-medium mb-2">
+              Email
+            </label>
             <input
-              type="text"
-              placeholder="Username"
-              value={username}
-              onChange={(e) => updateField("username", e.target.value)}
+              type="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => updateField("email", e.target.value)}
               required
-              className="w-full border rounded px-3 py-2 focus:ring-1 focus:ring-blue-500"
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
             />
           </div>
-        )}
 
-        <div className="mb-3">
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => updateField("email", e.target.value)}
-            required
-            className="w-full border rounded px-3 py-2 focus:ring-1 focus:ring-blue-500"
-          />
-        </div>
+          <div className="mb-6">
+            <label className="block text-gray-700 text-sm font-medium mb-2">
+              Password
+            </label>
+            <input
+              type="text"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => updateField("password", e.target.value)}
+              required
+              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-200"
+            />
+          </div>
 
-        <div className="mb-4">
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => updateField("password", e.target.value)}
-            required
-            className="w-full border rounded px-3 py-2 focus:ring-1 focus:ring-blue-500"
-          />
-        </div>
-
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
-        >
-          {isSignUp ? "Create Account" : "Sign In"}
-        </button>
-
-        <p className="text-sm text-center mt-4">
-          {isSignUp ? "Already have an account?" : "New user?"}{" "}
           <button
-            type="button"
-            onClick={() => setIsSignUp(!isSignUp)}
-            className="text-blue-600 hover:underline"
+            type="submit"
+            className="w-full bg-linear-to-r from-blue-500 to-blue-600 text-white font-medium py-3 rounded-lg hover:from-blue-600 hover:to-blue-700 transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
           >
-            {isSignUp ? "Sign In" : "Create Account"}
+            {isSignUp ? "Create Account" : "Sign In"}
           </button>
-        </p>
-      </form>
+
+          <div className="mt-6 text-center">
+            <p className="text-gray-600">
+              {isSignUp ? "Already have an account?" : "New user?"}{" "}
+              <button
+                type="button"
+                onClick={() => setIsSignUp(!isSignUp)}
+                className="text-blue-600 font-medium hover:text-blue-800 hover:underline transition-colors duration-200"
+              >
+                {isSignUp ? "Sign In" : "Create Account"}
+              </button>
+            </p>
+          </div>
+        </form>
+      </div>
     </div>
   );
 };
